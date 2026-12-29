@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { ACHIEVEMENTS, CERTIFICATES, EDUCATION } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import LeetCodeSnake from "../leetcode-snake";
+import leetcode from "@/data/leetcode.json";
 
 const CARD = "rounded-xl border border-border bg-white/70 p-5 backdrop-blur-sm transition-[transform,border-color] duration-300 dark:bg-black/60";
 const HOVER = "hover:-translate-y-1 hover:border-foreground/40";
@@ -56,17 +58,23 @@ const CredentialsSection = () => (
     </Block>
 
     <Block id="achievements" title="Achievements">
-      <ul className="grid gap-4 md:grid-cols-2">
-        {ACHIEVEMENTS.map((item) => (
+      <div className="mb-12 text-center">
+        <p className="font-display text-6xl font-bold">{leetcode.solved || ACHIEVEMENTS[0].stat}</p>
+        <p className="mt-2 text-muted-foreground">coding problems solved</p>
+        <div className="mt-8">
+          <LeetCodeSnake />
+        </div>
+        <Link href={ACHIEVEMENTS[0].url!} target="_blank" rel="noreferrer" className="mt-6 inline-block text-xs underline underline-offset-4">
+          {ACHIEVEMENTS[0].link}
+        </Link>
+      </div>
+
+      <ul className="mx-auto grid max-w-md gap-4">
+        {ACHIEVEMENTS.slice(1).map((item) => (
           <li key={item.title} className={cn(CARD, "text-center")}>
             <p className="font-display text-6xl font-bold">{item.stat}</p>
             <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{item.detail}</p>
-            {item.url && (
-              <Link href={item.url} target="_blank" rel="noreferrer" className="mt-4 inline-block text-xs underline underline-offset-4">
-                {item.link}
-              </Link>
-            )}
           </li>
         ))}
       </ul>

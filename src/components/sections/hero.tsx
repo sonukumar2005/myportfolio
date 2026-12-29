@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import HeroPhoto from "../hero-photo";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
@@ -32,6 +33,7 @@ const HeroSection = () => {
 
   return (
     <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
+      <HeroPhoto show={!isLoading} />
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
